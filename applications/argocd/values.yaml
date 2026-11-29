@@ -5,6 +5,9 @@ configs:
   params:
     server.insecure: true
 
+redis:
+  automountServiceAccountToken: true
+
 server:
   ingress:
     enabled: true
