@@ -9,9 +9,11 @@ spec:
     repoURL: https://github.com/MrSandStone/archive.git
     targetRevision: main
     path: infrastructure/metallb
+    
   destination:
     server: https://kubernetes.default.svc
     namespace: metallb-system
+
   syncPolicy:
     automated:
       prune: true
