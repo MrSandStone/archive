@@ -5,6 +5,6 @@ helm upgrade --install argocd argo/argo-cd \
   --version 10.20.0 \
   --namespace argocd \
   --create-namespace \
-  --values applications/argocd/values.yaml \
+  --values applications/argocd/values.yaml 
 
 kubectl apply -f argocd-apps/app-of-apps.yaml

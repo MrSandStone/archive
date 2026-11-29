@@ -48,6 +48,7 @@ volumeMounts:
     mountPath: /dev/dri
   - name: archive
     mountPath: /mnt/archive
+    readOnly: true
 
 volumes:
   - name: dev-dri
