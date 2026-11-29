@@ -9,6 +9,8 @@ redis:
   automountServiceAccountToken: true
 
 server:
+  podLabels:
+    app.kubernetes.io/instance: argocd
   ingress:
     enabled: true
     controller: generic
