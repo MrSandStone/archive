@@ -7,11 +7,7 @@ image:
 persistence:
   config:
     enabled: true
-    size: 5Gi
-    storageClass: ''
-  media:
-    enabled: true
-    size: 100Gi
+    size: 10Gi
     storageClass: ''
 
 service:
@@ -33,7 +29,7 @@ ingress:
   className: "traefik"
   annotations: {}
   hosts:
-    - host: archive.home.local
+    - host: archive.mrsandstone.local
       paths:
         - path: /
           pathType: Prefix
@@ -50,13 +46,18 @@ hardwareAcceleration:
 volumeMounts:
   - name: dev-dri
     mountPath: /dev/dri
+  - name: archive
+    mountPath: /mnt/archive
 
 volumes:
   - name: dev-dri
     hostPath:
       path: /dev/dri
       type: Directory
-
+  - name: archive
+    hostPath:
+      path: /mnt/archiwum/archive
+      type: Directory
 nodeSelector: {}
 tolerations: []
 affinity: {}
