@@ -1,7 +1,7 @@
 replicaCount: 1
 
 image:
-  tag: "10.11.11"
+  tag: "12.2"
   pullPolicy: IfNotPresent
 
 persistence:
