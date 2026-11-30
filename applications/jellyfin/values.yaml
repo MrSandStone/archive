@@ -7,6 +7,7 @@ image:
 persistence:
   config:
     enabled: true
+    existingClaim: jellyfin-recovered-config
     size: 10Gi
     storageClass: ''
 
