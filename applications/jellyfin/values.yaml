@@ -1,3 +1,4 @@
+
 replicaCount: 1
 
 image:
@@ -44,12 +45,51 @@ hardwareAcceleration:
       - 44
       - 991
 
+extraInitContainers:
+  - name: install-abyss-spotlight
+    image: docker.io/jellyfin/jellyfin:12.2
+    imagePullPolicy: IfNotPresent
+    command:
+      - /bin/sh
+      - -c
+    args:
+      - |
+        set -eu
+
+        echo "Copying original Jellyfin Web UI..."
+        mkdir -p /web
+        cp -a /jellyfin/jellyfin-web/. /web/
+
+        echo "Downloading Abyss Spotlight v1.2.3..."
+        mkdir -p /web/ui
+
+        BASE_URL="https://raw.githubusercontent.com/AumGupta/abyss-jellyfin/v1.2.3/scripts/spotlight"
+
+        for file in spotlight.html spotlight.css spotlight-loader.js; do
+          curl -fsSL "$BASE_URL/$file" -o "/web/ui/$file"
+          test -s "/web/ui/$file"
+          echo "Downloaded: $file"
+        done
+
+        echo "Injecting Spotlight loader..."
+        if ! grep -q 'data-abyss-spotlight' /web/index.html; then
+          grep -q '</body>' /web/index.html
+          sed -i 's#</body>#<script src="ui/spotlight-loader.js" data-abyss-spotlight></script></body>#' /web/index.html
+        fi
+
+        echo "Spotlight installation completed."
+    volumeMounts:
+      - name: jellyfin-web
+        mountPath: /web
+
 volumeMounts:
   - name: dev-dri
     mountPath: /dev/dri
   - name: archive
     mountPath: /mnt/archive
     readOnly: true
+  - name: jellyfin-web
+    mountPath: /jellyfin/jellyfin-web
 
 volumes:
   - name: dev-dri
@@ -60,6 +100,9 @@ volumes:
     hostPath:
       path: /mnt/archiwum/archive
       type: Directory
+  - name: jellyfin-web
+    emptyDir: {}
+
 nodeSelector: {}
 tolerations: []
 affinity: {}
